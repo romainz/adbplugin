@@ -46,6 +46,13 @@
   <change-notes>
     <![CDATA[
         <ul>
+            <li>1.5.0
+                <ul>
+                    <li>new tool window is now available with ADB icon</li>
+                    <li>easier to target an application</li>
+                    <li>more keys in the remote</li>
+                </ul>
+            </li>
             <li>1.4.1
                 <ul>
                     <li>compatibility with Android Studio Jellyfish</li>

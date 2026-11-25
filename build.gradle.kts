@@ -7,7 +7,7 @@ plugins {
 }
 
 group = "com.zanon.android.adb"
-version = "1.0-SNAPSHOT"
+version = "1.5.0"
 
 repositories {
   mavenCentral()
