@@ -1,5 +1,6 @@
 package com.zanon.android.adb.panel
 
+import com.intellij.ui.components.panels.VerticalLayout
 import com.zanon.android.adb.util.ShellUtil
 import com.zanon.android.adb.util.ShellUtil.DEEPLINK_ALL_APPS
 import com.zanon.android.adb.util.ShellUtil.DEEPLINK_DEVELOPMENT_SETTINGS
@@ -7,7 +8,6 @@ import com.zanon.android.adb.util.ShellUtil.DEEPLINK_DEVICE_INFO_SETTINGS
 import com.zanon.android.adb.util.ShellUtil.DEEPLINK_LANGUAGE_SETTINGS
 import com.zanon.android.adb.util.ShellUtil.DEEPLINK_SETTINGS
 import com.zanon.android.adb.util.ShellUtil.DEEPLINK_WIFI_SETTINGS
-import org.jdesktop.swingx.VerticalLayout
 import java.awt.BorderLayout
 import java.awt.FlowLayout
 import javax.swing.*
@@ -30,9 +30,7 @@ object ShortcutsPanel {
                 )
             }
 
-        val contentPanel = JPanel().apply {
-            layout = VerticalLayout(5)
-
+        val contentPanel = JPanel(VerticalLayout(5)).apply {
             add(createButtonsRow("Offline", ShellUtil.OFFLINE_ENABLE, ShellUtil.OFFLINE_DISABLE))
             add(JSeparator(SwingConstants.HORIZONTAL))
             add(createButtonsRow("Wifi", ShellUtil.WIFI_ENABLE, ShellUtil.WIFI_DISABLE))
