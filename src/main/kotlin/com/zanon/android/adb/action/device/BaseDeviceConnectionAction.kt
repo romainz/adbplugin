@@ -1,6 +1,7 @@
 package com.zanon.android.adb.action.device
 
-import com.intellij.openapi.actionSystem.AnActionEvent
+import com.intellij.openapi.project.Project
+import com.zanon.android.adb.action.BaseAdbAction
 import com.zanon.android.adb.setting.AdbPluginSettingsState
 import com.zanon.android.adb.util.dialog.BaseCloseDialogWrapper
 import com.zanon.android.adb.util.tablemodel.DeviceTableModel
@@ -12,21 +13,13 @@ import java.awt.Insets
 import javax.swing.*
 
 
-abstract class BaseDeviceConnectionAction : com.zanon.android.adb.action.BaseAdbAction() {
+abstract class BaseDeviceConnectionAction : BaseAdbAction() {
 
-    private var deviceIpAddress: String = ""
-
-    override fun actionPerformed(event: AnActionEvent) {
-        val dialog = DeviceSelectionDialog(
-            sendDeviceIp = { deviceIp ->
-                deviceIpAddress = deviceIp
-                super.actionPerformed(event)
-            }
-        )
-        dialog.show()
+    override fun perform(project: Project) {
+        DeviceSelectionDialog { deviceIp ->
+            sendAdbCommand(project, getAdbCommand(deviceIp))
+        }.show()
     }
-
-    final override fun getAdbCommand(): String = getAdbCommand(deviceIpAddress)
 
     abstract fun getAdbCommand(ipAddress: String): String
 }

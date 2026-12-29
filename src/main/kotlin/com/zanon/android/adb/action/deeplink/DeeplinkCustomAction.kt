@@ -1,7 +1,6 @@
 package com.zanon.android.adb.action.deeplink
 
-import com.android.ddmlib.IDevice
-import com.intellij.openapi.actionSystem.AnActionEvent
+import com.intellij.openapi.project.Project
 import com.zanon.android.adb.action.BaseAdbAction
 import com.zanon.android.adb.setting.AdbPluginSettingsState
 import com.zanon.android.adb.util.dialog.BaseCloseDialogWrapper
@@ -16,30 +15,17 @@ import javax.swing.*
 
 class DeeplinkCustomAction : BaseAdbAction() {
 
-    private lateinit var selectedDeeplink: String
-    private lateinit var device: IDevice
-
-    override fun actionPerformed(event: AnActionEvent) {
-        val eventProject = event.project
-        eventProject?.toCurrentDevice()?.let { device ->
-            this.device = device
-        }
-        val dialog = DeeplinkSelectionDialog { text ->
-            selectedDeeplink = text
-            super.actionPerformed(event)
-        }
-        dialog.show()
-    }
-
-    override fun getAdbCommand(): String =
-        // remove "adb" command because it is added in BaseAdbAction class
-        when {
-            selectedDeeplink.startsWith("http", true) -> {
-                String.format(BASIC_URL_DEEPLINK_COMMAND, device.serialNumber, selectedDeeplink)
+    override fun perform(project: Project) {
+        val device = project.toCurrentDevice() ?: return
+        DeeplinkSelectionDialog { text ->
+            val command = if (text.startsWith("http", true)) {
+                String.format(BASIC_URL_DEEPLINK_COMMAND, device.serialNumber, text)
+            } else {
+                String.format(DEVICE_PARAMETER, device.serialNumber) + text.removePrefix("adb ")
             }
-            else -> String.format(DEVICE_PARAMETER, device.serialNumber) + selectedDeeplink.removePrefix("adb ")
-        }
-
+            sendAdbCommand(project, command)
+        }.show()
+    }
 
     private companion object {
         const val DEVICE_PARAMETER = "-s %s "
